@@ -202,9 +202,13 @@ HOME_HTML = """
 </head>
 <body>
 <div class="container">
+    <div style="display: flex; gap: 14px; margin-bottom: 16px; flex-wrap: wrap;">
+        <a href="/" style="color: #38bdf8; text-decoration: none; font-weight: 700; font-size: 14px;">⚡ Tạo Mail OTP</a>
+        <a href="/tool-tiktok" style="color: #94a3b8; text-decoration: none; font-weight: 600; font-size: 14px;">🎵 Tool Auto TikTok</a>
+        <a href="/tool-telegram" style="color: #94a3b8; text-decoration: none; font-weight: 600; font-size: 14px;">✈️ Tool Auto Telegram</a>
+    </div>
     <div class="card">
         <h1>⚡ Tạo Email Miễn Phí Nhận Mã OTP Tự Động</h1>
-        <p class="sub">Tên miền sạch, nhận mã xác minh TikTok, Facebook, Google, Telegram chỉ sau 3 giây.</p>
 
         <form method="GET" action="/">
             <div class="row">
@@ -455,6 +459,155 @@ def export_csv():
         csv_data,
         mimetype="text/csv",
         headers={"Content-disposition": "attachment; filename=danh_sach_khach_hang.csv"}
+    )
+# ==============================================================================
+# 2 TRANG LANDING PAGE CHUẨN SEO CHO TOOL TIKTOK & TELEGRAM
+# ==============================================================================
+TOOL_LANDING_HTML = """
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <meta name="description" content="{{ meta_desc }}">
+    <meta name="keywords" content="{{ meta_keys }}">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; line-height: 1.6; }
+        .container { max-width: 760px; margin: 0 auto; }
+        .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid #1e293b; flex-wrap: wrap; gap: 10px; }
+        .nav a { color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 14px; margin-right: 14px; }
+        .hero { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid #334155; border-radius: 16px; padding: 28px; margin-bottom: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+        .tag { background: #2563eb; color: #fff; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 99px; display: inline-block; margin-bottom: 10px; }
+        h1 { font-size: 26px; margin: 0 0 12px 0; color: #fff; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 20px 0; }
+        .feat-item { background: #1e293b; border: 1px solid #334155; padding: 16px; border-radius: 10px; }
+        .feat-item h3 { margin: 0 0 6px 0; font-size: 16px; color: #38bdf8; }
+        .feat-item p { margin: 0; font-size: 13px; color: #cbd5e1; }
+        .download-box { background: linear-gradient(135deg, #1e3a8a, #312e81); border: 1px solid #4f46e5; border-radius: 14px; padding: 24px; margin-top: 20px; }
+        .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+        input[type="text"] { background: #0f172a; border: 1px solid #475569; color: #fff; padding: 12px 14px; border-radius: 8px; font-size: 15px; flex: 1; }
+        .btn-green { background: #16a34a; color: #fff; border: none; padding: 12px 22px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 15px; text-decoration: none; display: inline-block; }
+        .btn-green:hover { background: #15803d; }
+        .contact-bar { margin-top: 18px; padding-top: 14px; border-top: 1px dashed rgba(255,255,255,0.25); font-size: 13px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <div>
+            <a href="/">⚡ Tạo Mail OTP Miễn Phí</a>
+            <a href="/tool-tiktok">🎵 Tool Auto TikTok</a>
+            <a href="/tool-telegram">✈️ Tool Auto Telegram</a>
+        </div>
+    </div>
+
+    <div class="hero">
+        <span class="tag">{{ badge_text }}</span>
+        <h1>{{ h1_title }}</h1>
+        <p style="color: #94a3b8; font-size: 15px;">{{ intro_text }}</p>
+
+        <div class="features">
+            {% for f in features %}
+            <div class="feat-item">
+                <h3>{{ f.title }}</h3>
+                <p>{{ f.desc }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="download-box">
+            <h2 style="margin: 0 0 6px 0; font-size: 19px;">🎁 Tải Bản Dùng Thử Miễn Phí Ngay Hôm Nay</h2>
+            <p style="margin: 0; font-size: 13px; color: #c7d2fe;">Nhập SĐT Zalo, @Telegram hoặc Email của bạn để mở khóa link tải trực tiếp và nhận hỗ trợ cài đặt 1-1.</p>
+
+            {% if unlocked_link %}
+                <div style="background: #16a34a; padding: 16px; border-radius: 10px; margin-top: 14px;">
+                    <div style="font-weight: 700; margin-bottom: 10px;">✅ Đã mở khóa link tải thành công!</div>
+                    <a href="{{ unlocked_link }}" target="_blank" style="background: #fff; color: #15803d; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 800; display: inline-block;">
+                        ⬇️ BẤM VÀO ĐÂY ĐỂ TẢI FILE CÀI ĐẶT
+                    </a>
+                </div>
+            {% else %}
+                <form method="POST">
+                    <div class="row">
+                        <input type="text" name="contact" placeholder="Nhập SĐT Zalo, @Telegram hoặc Email..." required>
+                        <button type="submit" class="btn-green">🔓 Mở Khóa Link Tải</button>
+                    </div>
+                </form>
+            {% endif %}
+
+            <div class="contact-bar">
+                <span>💬 Hỗ trợ & Kích hoạt bản quyền 24/7:</span>
+                <div>
+                    <a href="https://t.me" target="_blank" style="background: #0284c7; color: #fff; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-weight: 700; margin-right: 6px;">✈️ Telegram: @linhhcc</a>
+                    <a href="https://zalo.me" target="_blank" style="background: #2563eb; color: #fff; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-weight: 700;">📞 Zalo: 0787789195</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+"""
+
+def xu_ly_luu_lead(contact, source_tool):
+    if not contact:
+        return
+    file_exists = os.path.exists(LEADS_FILE)
+    with open(LEADS_FILE, "a", newline="", encoding="utf-8-sig") as f:
+        writer = csv.writer(f)
+        if not file_exists:
+            writer.writerow(["Thời Gian", "Thông Tin Liên Hệ (Zalo/Tele/Mail)", "Nhu Cầu Quan Tâm", "IP Khách"])
+        writer.writerow([datetime.now().strftime("%Y-%m-%d %H:%M:%S"), contact, source_tool, request.remote_addr])
+
+@app.route("/tool-tiktok", methods=["GET", "POST"])
+def landing_tiktok():
+    unlocked = None
+    if request.method == "POST":
+        contact = request.form.get("contact", "").strip()
+        xu_ly_luu_lead(contact, "Tải Tool TikTok Pro")
+        unlocked = os.environ.get("DOWNLOAD_URL_1", "#")
+
+    features = [
+        {"title": "🛡️ Chống Gắn Cờ Trình Duyệt", "desc": "Tích hợp lõi Chromium độc lập, quản lý hàng trăm Profile sạch kèm Proxy riêng từng nick."},
+        {"title": "🤖 Tự Động Hóa Toàn Diện", "desc": "Tự động nuôi nick, tương tác, lướt video, đăng bài hàng loạt theo kịch bản chuẩn người thật."},
+        {"title": "⚡ Tích Hợp Mail OTP Siêu Tốc", "desc": "Kết nối trực tiếp hệ thống đọc mã OTP tự động giúp đăng nhập và quản lý tài khoản nhàn tênh."}
+    ]
+    return render_template_string(
+        TOOL_LANDING_HTML,
+        page_title="Tải Phần Mềm Nuôi Nick & Auto TikTok Marketing Pro Miễn Phí",
+        meta_desc="Download tool nuôi nick TikTok hàng loạt, tự động tương tác, quản lý đa tài khoản kèm Proxy chống gắn cờ. Tải bản dùng thử miễn phí ngay.",
+        meta_keys="tool auto tiktok, phan mem nuoi nick tiktok, tool reg nick tiktok, tai tool tiktok marketing pro",
+        badge_text="PHIÊN BẢN MỚI NHẤT 2027",
+        h1_title="Phần Mềm Nuôi Nick & Tự Động Hóa TikTok Marketing Pro",
+        intro_text="Giải pháp quản lý hàng trăm tài khoản TikTok trên một giao diện duy nhất. Tích hợp sẵn trình duyệt chống phát hiện, gắn Proxy độc lập và tự động hóa mọi thao tác.",
+        features=features,
+        unlocked_link=unlocked
+    )
+
+@app.route("/tool-telegram", methods=["GET", "POST"])
+def landing_telegram():
+    unlocked = None
+    if request.method == "POST":
+        contact = request.form.get("contact", "").strip()
+        xu_ly_luu_lead(contact, "Tải Tool Telegram Pro")
+        unlocked = os.environ.get("DOWNLOAD_URL_2", "#")
+
+    features = [
+        {"title": "🚀 Kéo Thành Viên & Seeding Tự Động", "desc": "Hỗ trợ quét thành viên nhóm mục tiêu, tự động gửi tin nhắn và tăng tương tác kênh nhanh chóng."},
+        {"title": "🔐 Quản Lý Đa Tài Khoản An Toàn", "desc": "Hỗ trợ đăng nhập qua Session/Tdata kèm Proxy riêng biệt giúp hạn chế tối đa tình trạng khóa nick."},
+        {"title": "📊 Báo Cáo & Xuất Dữ Liệu Thông Minh", "desc": "Theo dõi tiến độ chạy theo thời gian thực, tự động lọc và xuất danh sách khách hàng tiềm năng."}
+    ]
+    return render_template_string(
+        TOOL_LANDING_HTML,
+        page_title="Tải Phần Mềm Auto Telegram Marketing & Kéo Mem Miễn Phí",
+        meta_desc="Download tool Telegram Marketing tự động kéo mem, gửi tin nhắn hàng loạt, nuôi nick Telegram an toàn. Nhận bản dùng thử miễn phí.",
+        meta_keys="tool telegram marketing, phan mem keo mem telegram, tool auto telegram, tai tool telegram pro",
+        badge_text="CÔNG CỤ MARKETING TỰ ĐỘNG",
+        h1_title="Phần Mềm Auto Telegram Marketing & Quản Lý Đa Tài Khoản",
+        intro_text="Tự động hóa quy trình tìm kiếm khách hàng, chăm sóc nhóm và quản lý số lượng lớn tài khoản Telegram ổn định, tiết kiệm tối đa thời gian vận hành.",
+        features=features,
+        unlocked_link=unlocked
     )
 
 if __name__ == "__main__":
