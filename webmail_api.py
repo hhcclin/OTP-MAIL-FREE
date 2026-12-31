@@ -292,7 +292,6 @@ def home():
     )
 
 @app.route("/dang-ky-dung-thu", methods=["POST"])
-@app.route("/dang-ky-dung-thu", methods=["POST"])
 def dang_ky_dung_thu():
     contact = request.form.get("contact", "").strip()
     need = request.form.get("need", "").strip()
@@ -304,21 +303,21 @@ def dang_ky_dung_thu():
                 writer.writerow(["Thời Gian", "Thông Tin Liên Hệ (Zalo/Tele/Mail)", "Nhu Cầu Quan Tâm", "IP Khách"])
             writer.writerow([datetime.now().strftime("%Y-%m-%d %H:%M:%S"), contact, need, request.remote_addr])
 
-    # Lấy link tải file từ biến môi trường Render (hoặc điền link Google Drive / GitHub Release của ní vào đây)
-    link_tai_file = os.environ.get("DOWNLOAD_URL", "https://google.com")
+    link_1 = os.environ.get("DOWNLOAD_URL_1", "#")
+    link_2 = os.environ.get("DOWNLOAD_URL_2", "#")
 
     email_moi = tao_email_ngau_nhien()
     token = tao_token(email_moi)
     base_url = request.host_url.rstrip("/")
     fast_link = f"{base_url}/fast-login/?acc={quote(email_moi)}&token={token}"
 
-    thong_bao_kem_nut_tai = f"""
-        <div style="margin-bottom: 10px;">✅ Đã ghi nhận thông tin! Cảm ơn bạn đã đăng ký dùng thử.</div>
-        <a href="{link_tai_file}" target="_blank" style="display:inline-block; background:#fff; color:#15803d; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:800; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
-            ⬇️ BẤM VÀO ĐÂY ĐỂ TẢI FILE PHẦN MỀM NGAY
-        </a>
-        <div style="font-size: 12px; margin-top: 8px; opacity: 0.9;">Cần hỗ trợ kích hoạt, nhắn Telegram @linhhcc hoặc Zalo 0787789195</div>
-    """
+    thong_bao_kem_nut_tai = (
+        '<div style="margin-bottom: 12px;">✅ Đã ghi nhận thông tin! Chọn bản dùng thử bạn muốn tải bên dưới:</div>'
+        '<div style="display: flex; gap: 10px; flex-wrap: wrap;">'
+        f'<a href="{https://github.com/hhcclin/tiktok-update/releases/download/v3.8/TikTokMarketingPro_v3.8.zip}" target="_blank" style="flex:1; min-width:200px; text-align:center; background:#fff; color:#15803d; padding:10px 14px; border-radius:8px; text-decoration:none; font-weight:800;">⬇️ Tải Tool TikTok Pro</a>'
+        f'<a href="{https://github.com/hhcclin/telegram-update/releases/download/v2.4/TelegramMarketingPro.exe}" target="_blank" style="flex:1; min-width:200px; text-align:center; background:#fef08a; color:#854d0e; padding:10px 14px; border-radius:8px; text-decoration:none; font-weight:800;">⬇️ Tải Tool Telegram Pro</a>'
+        '</div>'
+    )
 
     return render_template_string(
         HOME_HTML,
