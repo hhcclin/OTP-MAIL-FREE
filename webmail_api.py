@@ -234,12 +234,8 @@ HOME_HTML = """
         </div>
     </div>
 
-    <div class="card lead-banner">
-        <span class="badge">Quà tặng miễn phí</span>
-        <h2 style="font-size: 18px; margin: 10px 0 6px 0;">🚀 Nhận Bản Dùng Thử Tool Nuôi Nick & Auto TikTok / Telegram</h2>
-        <p style="font-size: 13px; color: #c7d2fe; margin: 0 0 14px 0;">Để lại Zalo, Telegram hoặc Email của bạn để hệ thống gửi link tải phần mềm dùng thử và hướng dẫn tự động hóa miễn phí.</p>
         {% if lead_msg %}
-            <div style="background: #16a34a; color: #fff; padding: 12px; border-radius: 8px; font-weight: 600;">{{ lead_msg }}</div>
+            <div style="background: #16a34a; color: #fff; padding: 14px; border-radius: 8px; font-weight: 600;">{{ lead_msg | safe }}</div>
         {% else %}
             <form method="POST" action="/dang-ky-dung-thu">
                 <div class="row" style="margin-bottom: 0;">
@@ -249,6 +245,15 @@ HOME_HTML = """
                 </div>
             </form>
         {% endif %}
+
+        <!-- THÔNG TIN LIÊN HỆ LUÔN HIỂN THỊ CỐ ĐỊNH -->
+        <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,0.25); font-size: 13px; color: #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <span>💬 Hỗ trợ & Kích hoạt bản quyền sau khi hết hạn dùng thử:</span>
+            <div>
+                <a href="https://t.me/linhhcc" target="_blank" style="background: #0284c7; color: #fff; padding: 5px 10px; border-radius: 6px; text-decoration: none; font-weight: 700; margin-right: 6px;">✈️ Telegram: @linhhcc</a>
+                <a href="https://id.zalo.me/account/login?continue=http%3A%2F%2Fzalo.me%2F0787789195" target="_blank" style="background: #2563eb; color: #fff; padding: 5px 10px; border-radius: 6px; text-decoration: none; font-weight: 700;">📞 Zalo: 0787789195</a>
+            </div>
+        </div>
     </div>
 
     <div class="footer">
@@ -287,6 +292,7 @@ def home():
     )
 
 @app.route("/dang-ky-dung-thu", methods=["POST"])
+@app.route("/dang-ky-dung-thu", methods=["POST"])
 def dang_ky_dung_thu():
     contact = request.form.get("contact", "").strip()
     need = request.form.get("need", "").strip()
@@ -298,17 +304,29 @@ def dang_ky_dung_thu():
                 writer.writerow(["Thời Gian", "Thông Tin Liên Hệ (Zalo/Tele/Mail)", "Nhu Cầu Quan Tâm", "IP Khách"])
             writer.writerow([datetime.now().strftime("%Y-%m-%d %H:%M:%S"), contact, need, request.remote_addr])
 
+    # Lấy link tải file từ biến môi trường Render (hoặc điền link Google Drive / GitHub Release của ní vào đây)
+    link_tai_file = os.environ.get("DOWNLOAD_URL", "https://google.com")
+
     email_moi = tao_email_ngau_nhien()
     token = tao_token(email_moi)
     base_url = request.host_url.rstrip("/")
     fast_link = f"{base_url}/fast-login/?acc={quote(email_moi)}&token={token}"
+
+    thong_bao_kem_nut_tai = f"""
+        <div style="margin-bottom: 10px;">✅ Đã ghi nhận thông tin! Cảm ơn bạn đã đăng ký dùng thử.</div>
+        <a href="{link_tai_file}" target="_blank" style="display:inline-block; background:#fff; color:#15803d; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:800; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+            ⬇️ BẤM VÀO ĐÂY ĐỂ TẢI FILE PHẦN MỀM NGAY
+        </a>
+        <div style="font-size: 12px; margin-top: 8px; opacity: 0.9;">Cần hỗ trợ kích hoạt, nhắn Telegram @linhhcc hoặc Zalo 0787789195</div>
+    """
+
     return render_template_string(
         HOME_HTML,
         domains=CAC_TEN_MIEN,
         selected_domain=CAC_TEN_MIEN[0],
         email_moi=email_moi,
         fast_link=fast_link,
-        lead_msg="✅ Đã ghi nhận! Liên hệ Telegram @linhhcc hoặc Zalo 0787789195 để kích hoạt bản dùng thử ngay nhé!"
+        lead_msg=thong_bao_kem_nut_tai
     )
 
 INBOX_HTML = """
