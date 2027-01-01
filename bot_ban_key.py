@@ -9,7 +9,7 @@ import urllib.request
 # CẤU HÌNH BOT BÁN KEY SIÊU NHẸ (Lấy từ Environment Variables trên Render)
 # ==============================================================================
 BOT_TOKEN = os.environ.get("KEY_BOT_TOKEN", "9169580095:AAF3c2SXci3yLA7q5OTnNljf84j8hH2xkZw")
-ADMIN_ID = str(os.environ.get("KEY_ADMIN_ID", "https://t.me/linhhcc"))
+ADMIN_ID = str(os.environ.get("KEY_ADMIN_ID", "6273066670"))
 
 # Thông tin ngân hàng nhận tiền (Dùng để tạo mã VietQR tự động điền số tiền)
 BANK_ID = os.environ.get("BANK_ID", "STB")  # VD: MB, VCB, TCB, ACB, BIDV, VPB...
