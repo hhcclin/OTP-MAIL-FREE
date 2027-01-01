@@ -20,22 +20,22 @@ BANK_NAME = os.environ.get("BANK_NAME", "T T T T")
 GOI_SAN_PHAM = {
     "tiktok_thang": {
         "ten": "🎵 Key Tool Auto TikTok Pro (1 Tháng)",
-        "gia": 199000,
+        "gia": 399000,
         "ma_kho": "tiktok",
     },
     "tiktok_vinhvien": {
-        "ten": "🔥 Key Tool Auto TikTok Pro (Vĩnh Viễn)",
+        "ten": "🔥 Key Tool Auto TikTok Pro (3 Tháng)",
         "gia": 499000,
         "ma_kho": "tiktok",
     },
     "tele_thang": {
         "ten": "✈️ Key Tool Auto Telegram Pro (1 Tháng)",
-        "gia": 199000,
+        "gia": 399000,
         "ma_kho": "tele",
     },
     "combo_all": {
         "ten": "👑 Combo Full Tool TikTok + Tele + Tiện Ích",
-        "gia": 349000,
+        "gia": 1099999,
         "ma_kho": "combo",
     },
 }
@@ -77,7 +77,7 @@ def goi_api_tg(method, payload):
 
 
 def gui_menu_chinh(chat_id, ten_khach="bạn"):
-    web_link = "https://" + "https://okev79.com"
+    web_link = "https://okev79.com"
     text = (
         f"👋 Xin chào <b>{ten_khach}</b>!\n\n"
         f"🚀 Chào mừng đến với <b>Hệ Thống Cấp Key Auto Tool 24/7</b>.\n"
@@ -171,9 +171,7 @@ def xu_ly_nut_bam(cb):
         if not sp:
             return
         noi_dung_ck = f"MUAKEY {user_id[-5:]}"
-        qr_url = (
-            "https://" + f"img.vietqr.io/image/{BANK_ID}-{BANK_ACC}-compact2.png"
-            f"?amount={sp['gia']}&addInfo={quote(noi_dung_ck)}&accountName={quote(BANK_NAME)}"
+        qr_url = f"https://vietqr.io{BANK_ID}-{BANK_ACC}-compact2.png?amount={sp['gia']}&addInfo={quote(noi_dung_ck)}&accountName={quote(BANK_NAME)}"
         )
         caption = (
             f"🛒 <b>ĐƠN HÀNG: {sp['ten']}</b>\n"
