@@ -539,8 +539,8 @@ TOOL_LANDING_HTML = """
             <div class="contact-bar">
                 <span>💬 Hỗ trợ & Kích hoạt bản quyền 24/7:</span>
                 <div>
-                    <a href="https://t.me" target="_blank" style="background: #0284c7; color: #fff; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-weight: 700; margin-right: 6px;">✈️ Telegram: @linhhcc</a>
-                    <a href="https://zalo.me" target="_blank" style="background: #2563eb; color: #fff; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-weight: 700;">📞 Zalo: 0787789195</a>
+                    <a href="https://t.me/linhhcc" target="_blank" style="background: #0284c7; color: #fff; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-weight: 700; margin-right: 6px;">✈️ Telegram: @linhhcc</a>
+                    <a href="https://zalo.me/0787789195" target="_blank" style="background: #2563eb; color: #fff; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-weight: 700;">📞 Zalo: 0787789195</a>
                 </div>
             </div>
         </div>
