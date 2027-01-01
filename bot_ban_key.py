@@ -8,7 +8,7 @@ import urllib.request
 # ==============================================================================
 # CẤU HÌNH BOT BÁN KEY SIÊU NHẸ (Ưu tiên lấy từ Render Environment Variables)
 # ==============================================================================
-BOT_TOKEN = os.environ.get("KEY_BOT_TOKEN", "DÁN_TOKEN_BOT_TRÊN_RENDER")
+BOT_TOKEN = os.environ.get("KEY_BOT_TOKEN", "9169580095:AAF3c2SXci3yLA7q5OTnNljf84j8hH2xkZw")
 ADMIN_ID = str(os.environ.get("KEY_ADMIN_ID", "6273066670"))
 
 # Thông tin ngân hàng nhận tiền (Dùng để tạo mã VietQR tự động điền số tiền)
@@ -23,18 +23,13 @@ GOI_SAN_PHAM = {
         "gia": 399000,
         "ma_kho": "tiktok",
     },
-    "tiktok_vinhvien": {
-        "ten": "🔥 Key Tool Auto TikTok Pro (3 Tháng)",
-        "gia": 499000,
-        "ma_kho": "tiktok",
-    },
     "tele_thang": {
         "ten": "✈️ Key Tool Auto Telegram Pro (1 Tháng)",
         "gia": 399000,
         "ma_kho": "tele",
     },
     "combo_all": {
-        "ten": "👑 Combo Full Tool TikTok + Tele + Tiện Ích",
+        "ten": "👑 Combo Full Tool TikTok + Tele + Tiện Ích 93 Tháng)",
         "gia": 1099999,
         "ma_kho": "combo",
     },
