@@ -6,17 +6,17 @@ from urllib.parse import quote
 import urllib.request
 
 # ==============================================================================
-# CẤU HÌNH BOT BÁN KEY SIÊU NHẸ (Lấy từ Environment Variables trên Render)
+# CẤU HÌNH BOT BÁN KEY SIÊU NHẸ (Ưu tiên lấy từ Render Environment Variables)
 # ==============================================================================
 BOT_TOKEN = os.environ.get("KEY_BOT_TOKEN", "9169580095:AAF3c2SXci3yLA7q5OTnNljf84j8hH2xkZw")
 ADMIN_ID = str(os.environ.get("KEY_ADMIN_ID", "6273066670"))
 
 # Thông tin ngân hàng nhận tiền (Dùng để tạo mã VietQR tự động điền số tiền)
-BANK_ID = os.environ.get("BANK_ID", "STB")  # VD: MB, VCB, TCB, ACB, BIDV, VPB...
+BANK_ID = os.environ.get("BANK_ID", "STB")
 BANK_ACC = os.environ.get("BANK_ACC", "071020259999")
 BANK_NAME = os.environ.get("BANK_NAME", "T T T T")
 
-# Danh sách gói Key đang bán (Ní có thể sửa tên và giá tùy ý)
+# Danh sách gói Key đang bán
 GOI_SAN_PHAM = {
     "tiktok_thang": {
         "ten": "🎵 Key Tool Auto TikTok Pro (1 Tháng)",
@@ -63,7 +63,7 @@ def luu_kho_key(data):
 def goi_api_tg(method, payload):
     if "DÁN_TOKEN" in BOT_TOKEN or not BOT_TOKEN:
         return None
-    url = f"https://telegram.org{BOT_TOKEN}/{method}"
+    url = "https://" + "api.telegram.org/bot" + f"{BOT_TOKEN}/{method}"
     data = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
         url, data=data, headers={"Content-Type": "application/json"}
@@ -77,10 +77,11 @@ def goi_api_tg(method, payload):
 
 
 def gui_menu_chinh(chat_id, ten_khach="bạn"):
+    web_link = "https://" + "https://okev79.com"
     text = (
         f"👋 Xin chào <b>{ten_khach}</b>!\n\n"
         f"🚀 Chào mừng đến với <b>Hệ Thống Cấp Key Auto Tool 24/7</b>.\n"
-        f"🌐 Web tạo Email OTP miễn phí: https://okev79.com"
+        f"🌐 Web tạo Email OTP miễn phí: {web_link}\n\n"
         f"👇 <b>Chọn gói bản quyền bạn muốn kích hoạt bên dưới:</b>"
     )
     buttons = [
@@ -94,7 +95,7 @@ def gui_menu_chinh(chat_id, ten_khach="bạn"):
     ]
     buttons.append([
         {"text": "📦 Kiểm Tra Kho Key", "callback_data": "xem_kho"},
-        {"text": "💬 Hỗ Trợ Admin", "url": "https://t.me"},
+        {"text": "💬 Hỗ Trợ Admin", "url": "https://" + "t.me/linhhcc"},
     ])
     goi_api_tg(
         "sendMessage",
@@ -115,7 +116,6 @@ def xu_ly_tin_nhan(msg):
     if text.startswith("/start"):
         gui_menu_chinh(chat_id, ten_khach)
 
-    # Lệnh dành riêng cho Admin nạp thêm Key: /napkey tiktok KEY-ABC-123
     elif text.startswith("/napkey") and chat_id == ADMIN_ID:
         parts = text.split(maxsplit=2)
         if len(parts) < 3 or parts[1] not in ["tiktok", "tele", "combo"]:
@@ -172,7 +172,7 @@ def xu_ly_nut_bam(cb):
             return
         noi_dung_ck = f"MUAKEY {user_id[-5:]}"
         qr_url = (
-            f"https://vietqr.io{BANK_ID}-{BANK_ACC}-compact2.png"
+            "https://" + f"img.vietqr.io/image/{BANK_ID}-{BANK_ACC}-compact2.png"
             f"?amount={sp['gia']}&addInfo={quote(noi_dung_ck)}&accountName={quote(BANK_NAME)}"
         )
         caption = (
@@ -219,7 +219,6 @@ def xu_ly_nut_bam(cb):
             },
         )
 
-        # Báo ngay về Telegram của Admin kèm nút Duyệt 1 chạm
         if ADMIN_ID and "DÁN_ID" not in ADMIN_ID:
             msg_admin = (
                 f"💰 <b>CÓ KHÁCH BÁO CHUYỂN KHOẢN MUA KEY!</b>\n"
@@ -265,6 +264,7 @@ def xu_ly_nut_bam(cb):
             key_giao = ds_key.pop(0)
             luu_kho_key(kho)
 
+        web_link = "https://" + "https://okev79.com"
         goi_api_tg(
             "sendMessage",
             {
@@ -272,7 +272,7 @@ def xu_ly_nut_bam(cb):
                 "text": (
                     f"🎉 <b>THANH TOÁN THÀNH CÔNG!</b>\n\n"
                     f"🔑 Mã Key kích hoạt của bạn là:\n<code>{key_giao}</code>\n\n"
-                    f"📥 Tải phần mềm tại: https://okev79.com"
+                    f"📥 Tải phần mềm tại: {web_link}\n"
                     f"💬 Cần hỗ trợ cài đặt nhắn ngay: @linhhcc"
                 ),
                 "parse_mode": "HTML",
