@@ -14,6 +14,11 @@ from urllib.parse import quote
 from flask import Flask, request, render_template_string, Response
 
 app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET_KEY", "hhcc_secret_key_2027")
+import database_hhcc
+import store_hhcc
+database_hhcc.init_db()
+app.register_blueprint(store_hhcc.store_bp)
 
 # ==============================================================================
 # CẤU HÌNH HỆ THỐNG (Ưu tiên lấy từ biến môi trường trên Render/Koyeb)
@@ -280,7 +285,10 @@ function copyText(id, btn) {
 """
 
 @app.route("/")
+
 def home():
+if "hhcc.space" in request.host.lower():
+    return store_hhcc.render_trang_chu_hhcc()
     domain = request.args.get("domain", CAC_TEN_MIEN[0])
     email_moi = tao_email_ngau_nhien(domain)
     token = tao_token(email_moi)
