@@ -8,7 +8,7 @@ import urllib.request
 # ==============================================================================
 # CẤU HÌNH BOT BÁN KEY SIÊU NHẸ (Ưu tiên lấy từ Render Environment Variables)
 # ==============================================================================
-BOT_TOKEN = os.environ.get("KEY_BOT_TOKEN", "9169580095:AAF3c2SXci3yLA7q5OTnNljf84j8hH2xkZw")
+BOT_TOKEN = os.environ.get("KEY_BOT_TOKEN", "DÁN_TOKEN_BOT_TRÊN_RENDER")
 ADMIN_ID = str(os.environ.get("KEY_ADMIN_ID", "6273066670"))
 
 # Thông tin ngân hàng nhận tiền (Dùng để tạo mã VietQR tự động điền số tiền)
@@ -171,7 +171,10 @@ def xu_ly_nut_bam(cb):
         if not sp:
             return
         noi_dung_ck = f"MUAKEY {user_id[-5:]}"
-        qr_url = f"https://vietqr.io{BANK_ID}-{BANK_ACC}-compact2.png?amount={sp['gia']}&addInfo={quote(noi_dung_ck)}&accountName={quote(BANK_NAME)}"
+        qr_url = (
+            "https://vietqr.io"
+            + f"{BANK_ID}-{BANK_ACC}-compact2.png"
+            + f"?amount={sp['gia']}&addInfo={quote(noi_dung_ck)}&accountName={quote(BANK_NAME)}"
         )
         caption = (
             f"🛒 <b>ĐƠN HÀNG: {sp['ten']}</b>\n"
