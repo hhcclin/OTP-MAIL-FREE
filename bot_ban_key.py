@@ -111,17 +111,19 @@ def xu_ly_tin_nhan(msg):
     if text.startswith("/start"):
         gui_menu_chinh(chat_id, ten_khach)
 
-    elif text.startswith("/napkey") and chat_id == ADMIN_ID:
-        parts = text.split(maxsplit=2)
-        if len(parts) < 3 or parts[1] not in ["tiktok", "tele", "combo"]:
-            goi_api_tg(
-                "sendMessage",
-                {
-                    "chat_id": chat_id,
-                    "text": "❌ Cú pháp chuẩn:\n<code>/napkey tiktok KEY_MOI</code>\n(Mã kho gồm: <code>tiktok</code>, <code>tele</code>, <code>combo</code>)",
-                    "parse_mode": "HTML",
-                },
-            )
+    elif data.startswith("mua_"):
+        ma_goi = data.replace("mua_", "")
+        sp = GOI_SAN_PHAM.get(ma_goi)
+        if not sp:
+            return
+        noi_dung_ck = f"MUAKEY {user_id[-5:]}"
+        # Ghép từng phần nhỏ để đảm bảo link ảnh VietQR chuẩn xác 100%
+        domain_qr = "img." + "vietqr.io"
+        qr_url = (
+            f"https://{domain_qr}/image/{BANK_ID}-{BANK_ACC}-compact2.png"
+            f"?amount={sp['gia']}&addInfo={quote(noi_dung_ck)}&accountName={quote(BANK_NAME)}"
+        )
+
             return
         ma_kho, key_moi = parts[1], parts[2].strip()
         with KHO_LOCK:
