@@ -261,9 +261,9 @@ HOME_HTML = """
     </div>
 
     <div class="footer">
-        ⚠️ Lưu ý: Đây là dịch vụ email tạm thời phục vụ kiểm thử. Thư tự động xóa sau 60 phút. Vui lòng không dùng cho tài khoản ngân hàng hoặc thông tin nhạy cảm.
+        ⚡ Địa chỉ email & link hộp thư <b>fast-login</b> có thể sử dụng lâu dài trong suốt thời hạn hoạt động của tên miền (tối đa 1 năm).<br>
+        🔒 Khuyến nghị chỉ sử dụng cho mục đích đăng ký tài khoản mạng xã hội, nhận mã OTP và kiểm thử phần mềm.
     </div>
-</div>
 
 <script>
 function copyText(id, btn) {
