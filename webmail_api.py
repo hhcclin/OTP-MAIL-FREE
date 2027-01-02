@@ -286,8 +286,8 @@ function copyText(id, btn) {
 
 @app.route("/")
 def home():
-      if "hhcc.space" in request.host.lower():
-           return store_hhcc.render_trang_chu_hhcc()
+    if "hhcc.space" in request.host.lower():
+        return store_hhcc.render_trang_chu_hhcc()
     domain = request.args.get("domain", CAC_TEN_MIEN[0])
     email_moi = tao_email_ngau_nhien(domain)
     token = tao_token(email_moi)
