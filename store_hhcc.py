@@ -9,13 +9,15 @@ from flask import Blueprint, request, session, redirect, render_template_string,
 import database_hhcc as db
 
 store_bp = Blueprint("store_hhcc", __name__)
-@store_bp.route("/favicon.ico")
+@store_bp.route("/hhcc-logo.svg")
 def favicon_hhcc():
-    svg = '''<svg xmlns="http://w3.org" viewBox="0 0 64 64">
-      <rect width="64" height="64" rx="14" fill="#09111e"/>
-      <path d="M12 46h40l4-24-14 10-10-18-10 18-14-10 4 24zm2 4h36v4H14v-4z" fill="#eab308"/>
-    </svg>'''
-    return svg, 200, {"Content-Type": "image/svg+xml"}
+    svg = (
+        '<svg xmlns="http://w3.org" viewBox="0 0 64 64">'
+        '<rect width="64" height="64" rx="14" fill="#09111e"/>'
+        '<path d="M12 46h40l4-24-14 10-10-18-10 18-14-10 4 24zm2 4h36v4H14v-4z" fill="#eab308"/>'
+        '</svg>'
+    )
+    return svg, 200, {"Content-Type": "image/svg+xml", "Cache-Control": "no-cache"}
 
 VIA_API_KEY = os.environ.get("VIA_API_KEY", "")
 SMM_API_KEY = os.environ.get("SMM_API_KEY", "")
