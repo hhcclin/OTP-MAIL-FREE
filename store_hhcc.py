@@ -340,7 +340,7 @@ STORE_HTML = """
       {% if user %}
       <div class="card" style="max-width:480px; margin:0 auto; text-align:center;">
         <h3 style="margin-bottom:8px;">NẠP TIỀN TỰ ĐỘNG VIETQR (Cộng sau 5 giây)</h3>
-        <img src="https://img.vietqr.io/image{{ bank_id }}-{{ bank_acc }}-compact2.png?addInfo=HHCC{{ user.id }}&accountName={{ bank_name }}" style="width:220px; border-radius:10px; margin:10px auto; display:block;" alt="QR">
+        <img src="https://img.vietqr.io/image/{{ bank_id }}-{{ bank_acc }}-compact2.png?addInfo=HHCC{{ user.id }}&accountName={{ bank_name }}" style="width:220px; border-radius:10px; margin:10px auto; display:block;" alt="QR">
         <p style="color:#ffffff;">Ngân hàng: <b>{{ bank_id }}</b> — STK: <b style="color:#facc15;">{{ bank_acc }}</b></p>
         <p style="color:#ffffff;">Nội dung chuyển khoản: <span class="badge" style="font-size:15px; color:#facc15;">HHCC{{ user.id }}</span></p>
       </div>
