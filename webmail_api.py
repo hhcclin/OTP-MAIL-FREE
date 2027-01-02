@@ -24,7 +24,7 @@ app.register_blueprint(store_hhcc.store_bp)
 # CẤU HÌNH HỆ THỐNG (Ưu tiên lấy từ biến môi trường trên Render/Koyeb)
 # ==============================================================================
 GMAIL_GOC = os.environ.get("GMAIL_GOC", "hhcclin@gmail.com")
-MAT_KHAU_APP = os.environ.get("MAT_KHAU_APP", "DÁN_MẬT_KHẨU_16_KÝ_TỰ_VÀO_ĐÂY")
+MAT_KHAU_APP = os.environ.get("MAT_KHAU_APP", "ukzc owsg kpmr fusj")
 SECRET_KEY = os.environ.get("SECRET_KEY", "khoa_bi_mat_hhcc_2026")
 ADMIN_KEY = os.environ.get("ADMIN_KEY", "admin_linhhcc_999")  # Mật khẩu vào trang /admin
 CAC_TEN_MIEN = ["okev79.com", "hhcc.space"]
@@ -285,10 +285,9 @@ function copyText(id, btn) {
 """
 
 @app.route("/")
-
 def home():
-if "hhcc.space" in request.host.lower():
-    return store_hhcc.render_trang_chu_hhcc()
+      if "hhcc.space" in request.host.lower():
+           return store_hhcc.render_trang_chu_hhcc()
     domain = request.args.get("domain", CAC_TEN_MIEN[0])
     email_moi = tao_email_ngau_nhien(domain)
     token = tao_token(email_moi)
