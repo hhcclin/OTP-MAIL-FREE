@@ -180,6 +180,25 @@ STORE_HTML = """
   {% if msg %}
     <div class="alert">{{ msg }}</div>
   {% endif %}
+  <!-- BANNER GIỚI THIỆU THƯƠNG HIỆU & LOGO HHCC.SPACE -->
+  <div style="background: linear-gradient(135deg, #1f1a0f 0%, #120f08 100%); border: 1px solid var(--gold); border-radius: 14px; padding: 22px 24px; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <!-- Logo SVG Vương Miện Vàng Kim Sắc Nét -->
+      <div style="width: 64px; height: 64px; border-radius: 14px; background: var(--gold); color: #09090b; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; box-shadow: 0 0 18px rgba(234, 179, 8, 0.35);">
+        👑
+      </div>
+      <div>
+        <h1 style="font-size: 22px; color: var(--gold); margin-bottom: 4px; letter-spacing: 0.5px;">HHCC.SPACE — HỆ THỐNG TÀI NGUYÊN & GIẢI PHÁP MMO TỰ ĐỘNG</h1>
+        <p style="color: var(--text); font-size: 14px; max-width: 720px;">
+          Cung cấp <b>Tool Auto TikTok / Telegram bản quyền</b>, <b>Kho tài nguyên Via / Clone / Gmail / Kênh cổ</b> đồng bộ trực tiếp 24/7, <b>Dịch vụ Buff tương tác & Proxy tốc độ cao</b>. Nạp tiền tự động qua VietQR — Giao hàng tức thì trong 3 giây!
+        </p>
+      </div>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <a href="https://t.me" target="_blank" class="btn btn-gold">✈️ Hỗ Trợ Telegram</a>
+      <a href="https://youtube.com" target="_blank" class="btn btn-outline">🎬 Kênh YouTube</a>
+    </div>
+  </div>
 
   <div class="tabs">
     <button class="tab-btn active" onclick="showTab('tool_local')">🤖 Tool & App Siêu Nhẹ</button>
