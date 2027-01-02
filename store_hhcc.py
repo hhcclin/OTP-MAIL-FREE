@@ -87,7 +87,12 @@ def lay_dich_vu_smm():
                     "service": str(s.get("service")),
                     "name": s.get("name", ""),
                     "category": s.get("category", "Buff Tương Tác"),
-                    "rate_goc = float(s.get("rate", 0)) * 1000
+                rate_goc = float(s.get("rate", 0)) * 1000
+                ket_qua.append({
+                    "service": str(s.get("service")),
+                    "name": s.get("name", ""),
+                    "category": s.get("category", "Buff Tương Tác"),
+                    "rate_1000": tinh_gia_ban(rate_goc),
                     "min": int(s.get("min", 10)),
                     "max": int(s.get("max", 100000)),
                 })
