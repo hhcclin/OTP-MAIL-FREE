@@ -512,19 +512,23 @@ function selectMenu(it) {
   document.getElementById("current-title").textContent = it.name;
   const grid = document.getElementById("product-grid");
 
-  if (it.type === "smm") {
+  if (it.type === "smm" || it.type === "proxy") {
     const list = SMM_SERVICES.filter(s => (s.category + " " + s.name).toLowerCase().includes(it.key));
-    const finalSmm = list.length ? list : SMM_SERVICES.slice(0, 30);
-    document.getElementById("product-count").textContent = `${finalSmm.length} dịch vụ buff sẵn sàng`;
+    const finalSmm = list.length ? list : (it.type === "proxy" ? [] : SMM_SERVICES.slice(0, 30));
+    document.getElementById("product-count").textContent = `${finalSmm.length} gói sẵn sàng`;
+    if (!finalSmm.length) {
+      grid.innerHTML = `<p style="color:#94a3b8;">Đang đồng bộ danh sách Proxy từ hệ thống...</p>`;
+      return;
+    }
     grid.innerHTML = finalSmm.map(s => `
       <div class="card">
         <div>
           <h4>${s.name}</h4>
           <p>Danh mục: ${s.category} • Tối thiểu: ${s.min} — Tối đa: ${s.max}</p>
         </div>
-        <form method="POST" action="/store/order-smm" style="margin-top:8px;">
+        <form method="POST" action="/store/order-smm" onsubmit="return xacNhanSmm(this, ${s.rate_1000})" style="margin-top:8px;">
           <input type="hidden" name="service_id" value="${s.service}|${s.rate_1000}|${s.name.replace(/"/g, '&quot;')}">
-          <input type="text" name="link" placeholder="Dán link video / kênh cần buff..." required>
+          <input type="text" name="link" placeholder="${it.type === 'proxy' ? 'Nhập ghi chú / vị trí IP hoặc email nhận Proxy...' : 'Dán link video / kênh cần buff...'}" required>
           <div style="display:flex; gap:8px; align-items:center;">
             <input type="number" name="quantity" value="${s.min}" min="${s.min}" max="${s.max}" style="width:95px; margin:0;" required>
             <div class="price" style="flex:1; text-align:right;">${Number(s.rate_1000).toLocaleString('vi-VN')}đ/1k</div>
@@ -535,6 +539,7 @@ function selectMenu(it) {
     `).join("");
     return;
   }
+
 
   let filtered = [];
   if (it.type === "proxy") {
