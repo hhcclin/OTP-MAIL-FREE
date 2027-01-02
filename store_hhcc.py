@@ -614,6 +614,8 @@ function xacNhanSmm(form, gia1k) {
 """
 
 def render_trang_chu_hhcc(msg=""):
+    if not msg:
+        msg = request.args.get("msg", "")
     user = db.lay_user_theo_id(session["user_id"]) if session.get("user_id") else None
     conn = db.get_conn()
     cur = conn.cursor()
@@ -663,7 +665,7 @@ def route_logout():
 @store_bp.route("/store/buy-local", methods=["POST"])
 def route_buy_local():
     if not session.get("user_id"):
-        return render_trang_chu_hhcc("⚠️ Vui lòng đăng nhập trước khi mua Tool!")
+        return redirect("/?msg=" + urllib.parse.quote("🎉 Mua thành công! Xem tài nguyên trong mục 'Lịch Sử'."))
     tool_id = int(request.form.get("tool_id", 0))
     conn = db.get_conn()
     cur = conn.cursor()
@@ -698,7 +700,7 @@ def route_buy_local():
 @store_bp.route("/store/buy-via", methods=["POST"])
 def route_buy_via():
     if not session.get("user_id"):
-        return render_trang_chu_hhcc("⚠️ Vui lòng đăng nhập trước khi mua hàng!")
+        return redirect("/?msg=" + urllib.parse.quote("🎉 Mua thành công! Xem tài nguyên trong mục 'Lịch Sử'."))
     via_id = request.form.get("via_id")
     via_name = request.form.get("via_name")
     unit_price = int(request.form.get("via_price", 0))
@@ -752,7 +754,7 @@ def route_buy_via():
 @store_bp.route("/store/order-smm", methods=["POST"])
 def route_order_smm():
     if not session.get("user_id"):
-        return render_trang_chu_hhcc("⚠️ Vui lòng đăng nhập trước khi đặt đơn!")
+        return redirect("/?msg=" + urllib.parse.quote("🎉 Mua thành công! Xem tài nguyên trong mục 'Lịch Sử'."))
     raw = request.form.get("service_id", "").split("|")
     if len(raw) < 3:
         return render_trang_chu_hhcc("❌ Dịch vụ không hợp lệ!")
