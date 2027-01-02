@@ -128,8 +128,8 @@ STORE_HTML = """
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HHCC.SPACE — Tool Auto TikTok, Telegram & Kho Tài Nguyên MMO</title>
 <!-- LOGO VƯƠNG MIỆN VÀNG KIM HIỂN THỊ TRÊN TAB TRÌNH DUYỆT (FAVICON) -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309111e'/%3E%3Cpath d='M12 46h40l4-24-14 10-10-18-10 18-14-10 4 24zm2 4h36v4H14v-4z' fill='%23eab308'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://googleapis.com">
+<link rel="icon" type="image/svg+xml" href="/favicon.ico?v=2">
+<link rel="shortcut icon" href="/favicon.ico?v=2">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
