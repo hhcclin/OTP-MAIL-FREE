@@ -415,6 +415,24 @@ STORE_HTML = """
 </div>
 
 <script>
+// Tự động vẽ Logo Vương Miện Vàng Kim sắc nét lên thanh Tab trình duyệt
+(function() {
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 64;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#09111e';
+  ctx.beginPath(); ctx.roundRect(0, 0, 64, 64, 14); ctx.fill();
+  ctx.fillStyle = '#eab308';
+  ctx.beginPath();
+  ctx.moveTo(12, 46); ctx.lineTo(52, 46); ctx.lineTo(56, 22);
+  ctx.lineTo(42, 32); ctx.lineTo(32, 14); ctx.lineTo(22, 32);
+  ctx.lineTo(8, 22); ctx.closePath(); ctx.fill();
+  ctx.fillRect(14, 50, 36, 4);
+  let link = document.querySelector("link[rel~='icon']") || document.createElement('link');
+  link.rel = 'icon'; link.type = 'image/png'; link.href = c.toDataURL('image/png');
+  document.head.appendChild(link);
+})();
+
 const VIA_PRODUCTS = {{ via_products | tojson }};
 const SMM_SERVICES = {{ smm_services | tojson }};
 let CURRENT_LIST = [];
