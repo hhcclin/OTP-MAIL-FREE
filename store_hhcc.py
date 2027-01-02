@@ -87,7 +87,7 @@ def lay_dich_vu_smm():
                     "service": str(s.get("service")),
                     "name": s.get("name", ""),
                     "category": s.get("category", "Buff Tương Tác"),
-                    "rate_1000": tinh_gia_ban(s.get("rate", 0)),
+                    "rate_goc = float(s.get("rate", 0)) * 1000
                     "min": int(s.get("min", 10)),
                     "max": int(s.get("max", 100000)),
                 })
@@ -527,7 +527,7 @@ function selectMenu(it) {
           <p>Danh mục: ${s.category} • Tối thiểu: ${s.min} — Tối đa: ${s.max}</p>
         </div>
         <form method="POST" action="/store/order-smm" onsubmit="return xacNhanSmm(this, ${s.rate_1000})" style="margin-top:8px;">
-          <input type="hidden" name="service_id" value="${s.service}|${s.rate_1000}|${s.name.replace(/"/g, '&quot;')}">
+          <div class="price" style="flex:1; text-align:right;">${(Number(s.rate_1000) / 1000).toLocaleString('vi-VN')}đ / cái</div>
           <input type="text" name="link" placeholder="${it.type === 'proxy' ? 'Nhập ghi chú / vị trí IP hoặc email nhận Proxy...' : 'Dán link video / kênh cần buff...'}" required>
           <div style="display:flex; gap:8px; align-items:center;">
             <input type="number" name="quantity" value="${s.min}" min="${s.min}" max="${s.max}" style="width:95px; margin:0;" required>
