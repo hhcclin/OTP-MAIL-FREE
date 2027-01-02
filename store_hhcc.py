@@ -265,7 +265,7 @@ STORE_HTML = """
             </div>
             <div style="display:flex; gap:8px;">
               <a href="https://github.com/hhcclin/tiktok-update/releases/download/v3.8/TikTokMarketingPro_v3.8.zip" target="_blank" class="btn btn-outline">Dùng Thử</a>
-              <button class="btn btn-gold" onclick="showLocalTools()">Mua Key Ngay</button>
+              <a href="https://t.me/linhhcc" target="_blank" class="btn btn-gold">Mua Key</a>
             </div>
           </div>
         </div>
@@ -296,7 +296,7 @@ STORE_HTML = """
             </div>
             <div style="display:flex; gap:8px;">
               <a href="https://github.com/hhcclin/telegram-update/releases/download/v2.4/TelegramMarketingPro.exe"_blank" class="btn btn-outline">Dùng Thử</a>
-              <button class="btn btn-gold" onclick="showLocalTools()">Mua Key Ngay</button>
+              <a href="https://t.me/linhhcc" target="_blank" class="btn btn-gold">Mua Key</a>
             </div>
           </div>
         </div>
