@@ -80,13 +80,11 @@ def lay_dich_vu_smm():
         req = urllib.request.Request(url, data=payload, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=12) as resp:
             items = json.loads(resp.read().decode("utf-8"))
+        if isinstance(items, dict):
+            items = items.get("data", items.get("services", []))
         ket_qua = []
         if isinstance(items, list):
-            for s in items[:150]:
-                ket_qua.append({
-                    "service": str(s.get("service")),
-                    "name": s.get("name", ""),
-                    "category": s.get("category", "Buff Tương Tác"),
+            for s in items:
                 rate_goc = float(s.get("rate", 0)) * 1000
                 ket_qua.append({
                     "service": str(s.get("service")),
