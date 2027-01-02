@@ -213,7 +213,7 @@ STORE_HTML = """
   </a>
   <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
     <a href="https://okev79.com" target="_blank" class="btn btn-outline">Web Tạo Mail OTP</a>
-    <button class="btn btn-outline" onclick="openPanel('youtube_box')">Video YouTube</button>
+    <button class="btn btn-outline" onclick="openPanel('youtube_box')">KÊNH VIDEO HDSD</button>
     {% if user %}
       <span style="color:#ffffff; font-weight:700; font-size:13px; padding:0 6px;">{{ user.username }} • <b style="color:#facc15;">{{ "{:,}".format(user.balance) }}đ</b></span>
       <button class="btn btn-gold" onclick="openPanel('nap_box')">Nạp Tiền</button>
@@ -260,11 +260,11 @@ STORE_HTML = """
           </div>
           <div class="spot-footer">
             <div>
-              <div class="price">Từ 99.000đ / tháng</div>
+              <div class="price">Từ 399.000đ / tháng</div>
               <div class="stock">Kích hoạt Key tự động 24/7</div>
             </div>
             <div style="display:flex; gap:8px;">
-              <a href="https://t.me" target="_blank" class="btn btn-outline">Dùng Thử</a>
+              <a href="https://github.com/hhcclin/tiktok-update/releases/download/v3.8/TikTokMarketingPro_v3.8.zip" target="_blank" class="btn btn-outline">Dùng Thử</a>
               <button class="btn btn-gold" onclick="showLocalTools()">Mua Key Ngay</button>
             </div>
           </div>
@@ -291,11 +291,11 @@ STORE_HTML = """
           </div>
           <div class="spot-footer">
             <div>
-              <div class="price">Từ 99.000đ / tháng</div>
+              <div class="price">Từ 499.000đ / tháng</div>
               <div class="stock">Hỗ trợ cài đặt qua Ultraview</div>
             </div>
             <div style="display:flex; gap:8px;">
-              <a href="https://t.me" target="_blank" class="btn btn-outline">Dùng Thử</a>
+              <a href="https://github.com/hhcclin/telegram-update/releases/download/v2.4/TelegramMarketingPro.exe"_blank" class="btn btn-outline">Dùng Thử</a>
               <button class="btn btn-gold" onclick="showLocalTools()">Mua Key Ngay</button>
             </div>
           </div>
@@ -331,7 +331,7 @@ STORE_HTML = """
       {% if user %}
       <div class="card" style="max-width:480px; margin:0 auto; text-align:center;">
         <h3 style="margin-bottom:8px;">NẠP TIỀN TỰ ĐỘNG VIETQR (Cộng sau 5 giây)</h3>
-        <img src="https://vietqr.io{{ bank_id }}-{{ bank_acc }}-compact2.png?addInfo=HHCC{{ user.id }}&accountName={{ bank_name }}" style="width:220px; border-radius:10px; margin:10px auto; display:block;" alt="QR">
+        <img src="https://img.vietqr.io/image{{ bank_id }}-{{ bank_acc }}-compact2.png?addInfo=HHCC{{ user.id }}&accountName={{ bank_name }}" style="width:220px; border-radius:10px; margin:10px auto; display:block;" alt="QR">
         <p style="color:#ffffff;">Ngân hàng: <b>{{ bank_id }}</b> — STK: <b style="color:#facc15;">{{ bank_acc }}</b></p>
         <p style="color:#ffffff;">Nội dung chuyển khoản: <span class="badge" style="font-size:15px; color:#facc15;">HHCC{{ user.id }}</span></p>
       </div>
