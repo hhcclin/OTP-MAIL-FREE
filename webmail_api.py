@@ -616,8 +616,6 @@ def landing_telegram():
         features=features,
         unlocked_link=unlocked
     )
-import bot_ban_key
-threading.Thread(target=bot_ban_key.chay_bot_ban_key, daemon=True).start()
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
