@@ -4,6 +4,7 @@ import re
 import time
 import urllib.parse
 import urllib.request
+import urllib.error
 import json
 from flask import Blueprint, request, session, redirect, render_template_string, jsonify
 import database_hhcc as db
@@ -693,12 +694,29 @@ def route_buy_via():
     moi = db.cap_nhat_so_du(session["user_id"], -total)
     if moi is None:
         return render_trang_chu_hhcc("❌ Số dư ví không đủ! Vui lòng bấm 'Nạp Tiền' để nạp thêm.")
-    url = "https://" + "muabanvia.org/api/buy_product"
-    payload = urllib.parse.urlencode({"api_key": VIA_API_KEY, "id": via_id, "amount": amount}).encode("utf-8")
+    params = urllib.parse.urlencode({
+        "action": "buyProduct",
+        "api_key": VIA_API_KEY,
+        "id": via_id,
+        "amount": amount,
+    })
+    url = "https://" + f"muabanvia.org/api/buy_product?{params}"
     try:
-        req = urllib.request.Request(url, data=payload, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            res = json.loads(resp.read().decode("utf-8"))
+        req = urllib.request.Request(
+            url,
+            data=params.encode("utf-8"),
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                "Content-Type": "application/x-www-form-urlencoded",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                raw_body = resp.read().decode("utf-8", errors="ignore")
+        except urllib.error.HTTPError as http_err:
+            raw_body = http_err.read().decode("utf-8", errors="ignore")
+
+        res = json.loads(raw_body)
         if res.get("status") == "success" or "data" in res:
             du_lieu_tra = json.dumps(res.get("data", res), ensure_ascii=False)
             conn = db.get_conn()
@@ -710,11 +728,10 @@ def route_buy_via():
             conn.commit()
             cur.close()
             conn.close()
-            _CACHE["via"] = (0, [])
             return render_trang_chu_hhcc("🎉 Mua thành công! Xem tài nguyên trong mục 'Lịch Sử'.")
         else:
             db.cap_nhat_so_du(session["user_id"], total)
-            return render_trang_chu_hhcc(f"❌ Kho báo lỗi: {res.get('msg', 'Hết hàng')}")
+            return render_trang_chu_hhcc(f"❌ Kho báo: {res.get('msg', raw_body[:150])}")
     except Exception as e:
         db.cap_nhat_so_du(session["user_id"], total)
         return render_trang_chu_hhcc(f"❌ Lỗi kết nối kho: {e}")
