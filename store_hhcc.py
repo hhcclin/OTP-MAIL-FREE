@@ -325,7 +325,7 @@ STORE_HTML = """
               <div class="price">{{ "{:,}".format(t.price) }}đ</div>
               <div class="stock">Bản quyền chính chủ</div>
             </div>
-            <form method="POST" action="/store/buy-local">
+            <form method="POST" action="/store/order-smm" onsubmit="return xacNhanSmm(this, ${s.rate_1000})" style="margin-top:8px;">
               <input type="hidden" name="tool_id" value="{{ t.id }}">
               <button type="submit" class="btn btn-gold">Mua Key</button>
             </form>
@@ -575,7 +575,7 @@ function renderViaCards(list) {
           <div class="price">${Number(p.price).toLocaleString('vi-VN')}đ</div>
           <div class="stock">Sẵn kho: ${Number(p.stock).toLocaleString('vi-VN')}</div>
         </div>
-        <form method="POST" action="/store/buy-via" style="display:flex; gap:6px; align-items:center;">
+        <form method="POST" action="/store/buy-via" onsubmit="return xacNhanVia(this, ${p.price})" style="display:flex; gap:6px; align-items:center;">
           <input type="hidden" name="via_id" value="${p.id}">
           <input type="hidden" name="via_name" value="${p.name.replace(/"/g, '&quot;')}">
           <input type="hidden" name="via_price" value="${p.price}">
@@ -595,6 +595,19 @@ function filterProducts() {
 
 buildSidebar();
 selectMenu({ name: "Kênh & Clone TikTok", type: "via", key: "tiktok" });
+function xacNhanVia(form, donGia) {
+  const ten = form.querySelector('input[name="via_name"]').value;
+  const sl = Number(form.querySelector('input[name="amount"]').value || 1);
+  const tong = (donGia * sl).toLocaleString('vi-VN');
+  return confirm(`XÁC NHẬN MUA TÀI NGUYÊN:\n\n• Gói: ${ten}\n• Số lượng: ${sl}\n• Tổng thanh toán: ${tong}đ\n\nBấm OK để mua ngay!`);
+}
+
+function xacNhanSmm(form, gia1k) {
+  const sl = Number(form.querySelector('input[name="quantity"]').value || 1);
+  const tong = Math.max(100, Math.ceil((gia1k / 1000) * sl)).toLocaleString('vi-VN');
+  return confirm(`XÁC NHẬN ĐẶT ĐƠN BUFF:\n\n• Số lượng: ${sl}\n• Tổng thanh toán: ${tong}đ\n\nBấm OK để tạo đơn ngay!`);
+}
+
 </script>
 </body>
 </html>
