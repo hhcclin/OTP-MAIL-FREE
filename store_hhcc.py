@@ -530,11 +530,11 @@ function selectMenu(it) {
           <p>Danh mục: ${s.category} • Tối thiểu: ${s.min} — Tối đa: ${s.max}</p>
         </div>
         <form method="POST" action="/store/order-smm" onsubmit="return xacNhanSmm(this, ${s.rate_1000})" style="margin-top:8px;">
-          <div class="price" style="flex:1; text-align:right;">${(Number(s.rate_1000) / 1000).toLocaleString('vi-VN')}đ / cái</div>
+          <input type="hidden" name="service_id" value="${s.service}|${s.rate_1000}|${s.name.replace(/"/g, '&quot;')}">
           <input type="text" name="link" placeholder="${it.type === 'proxy' ? 'Nhập ghi chú / vị trí IP hoặc email nhận Proxy...' : 'Dán link video / kênh cần buff...'}" required>
           <div style="display:flex; gap:8px; align-items:center;">
-            <input type="number" name="quantity" value="${s.min}" min="${s.min}" max="${s.max}" style="width:95px; margin:0;" required>
-            <div class="price" style="flex:1; text-align:right;">${Number(s.rate_1000).toLocaleString('vi-VN')}đ/1k</div>
+            <input type="number" name="quantity" value="${s.min}" min="${s.min}" max="${s.max}" oninput="tinhTienLive(this, ${s.rate_1000})" style="width:95px; margin:0;" required>
+            <div class="price tong-tien-live" style="flex:1; text-align:right;">${Math.max(100, Math.ceil((s.rate_1000 / 1000) * s.min / 100) * 100).toLocaleString('vi-VN')}đ</div>
             <button type="submit" class="btn btn-gold">Đặt Đơn</button>
           </div>
         </form>
@@ -614,6 +614,11 @@ function xacNhanSmm(form, gia1k) {
   const sl = Number(form.querySelector('input[name="quantity"]').value || 1);
   const tong = Math.max(100, Math.ceil((gia1k / 1000) * sl)).toLocaleString('vi-VN');
   return confirm(`XÁC NHẬN ĐẶT ĐƠN BUFF:\n\n• Số lượng: ${sl}\n• Tổng thanh toán: ${tong}đ\n\nBấm OK để tạo đơn ngay!`);
+}
+function tinhTienLive(inputEl, rate1000) {
+  const sl = Math.max(1, Number(inputEl.value || 0));
+  const tong = Math.max(100, Math.ceil(((rate1000 / 1000) * sl) / 100) * 100);
+  inputEl.parentElement.querySelector('.tong-tien-live').textContent = tong.toLocaleString('vi-VN') + 'đ';
 }
 
 </script>
